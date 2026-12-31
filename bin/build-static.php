@@ -7,7 +7,6 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
-define('SITIO_ESTATICO', true);
 define('BASE_URL', rtrim($argv[1] ?? '', '/'));
 define('SITIO_URL', rtrim($argv[2] ?? '', '/'));
 

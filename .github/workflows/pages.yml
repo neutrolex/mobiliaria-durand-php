@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Revisar la sintaxis de PHP
-        run: find . -name '*.php' -not -path './PHPMailer/*' -print0 | xargs -0 -n1 php -l
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Generar el sitio estático
         run: php bin/build-static.php "/${GITHUB_REPOSITORY#*/}" "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
       - name: Comprobar que no se publica código PHP

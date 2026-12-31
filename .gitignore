@@ -1,10 +1,5 @@
-# Claves reales: nunca se suben
-config.local.php
-
-# Versión estática generada por bin/build-static.php
+# Sitio generado por bin/build-static.php
 /dist/
 
-/uploads/
-/database/*.sqlite3
 .DS_Store
 Thumbs.db
