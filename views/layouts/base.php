@@ -31,7 +31,7 @@ $enlaces = [
     <link rel="icon" href="<?= staticUrl('img/favicon.svg') ?>" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Archivo:wdth,wght@75..125,400..700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
     <link rel="stylesheet" href="<?= staticUrl('css/style.css') ?>">
     <script type="application/ld+json"><?= json_encode([
         '@context'  => 'https://schema.org',
