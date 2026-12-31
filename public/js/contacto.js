@@ -1,4 +1,4 @@
-// GitHub Pages no ejecuta PHP: aquí la consulta sale por WhatsApp.
+// La consulta sale por WhatsApp: el sitio no tiene servidor que la reciba.
 const formulario = document.getElementById('formulario');
 
 formulario.addEventListener('submit', (e) => {
