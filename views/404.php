@@ -1,17 +1,12 @@
 <?php
-// Vista 404 — equivalente a Http404 de Django
-$titulo = '404 — Página no encontrada';
+$titulo = 'Página no encontrada | Mobiliaria Durand';
+$sin_indexar = true;
 ob_start();
 ?>
-<section style="min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;">
-    <div>
-        <div style="font-size:6rem;margin-bottom:1rem;">🪵</div>
-        <h1 style="font-family:'Cormorant Garamond',serif;font-size:3rem;margin-bottom:1rem;">Página no encontrada</h1>
-        <p style="color:var(--text-muted);font-size:1.1rem;margin-bottom:2rem;">
-            La ruta que buscas no existe en este sitio.
-        </p>
-        <a href="<?= url('home') ?>" class="btn-primary">Volver al inicio</a>
-    </div>
+<section class="aviso">
+    <h1>No encontramos esta página</h1>
+    <p>Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+    <a href="<?= url('home') ?>" class="boton">Ir al inicio</a>
 </section>
 <?php
 $content = ob_get_clean();

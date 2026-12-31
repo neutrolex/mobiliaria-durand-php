@@ -1,31 +1,21 @@
-<!-- [migrado desde: web/templates/web/components/_proceso.html] -->
-<!-- ==================== PROCESO ==================== -->
-<section class="proceso-section">
-    <div class="section-header reveal">
-        <span class="section-tag">Cómo trabajamos</span>
-        <h2>Tu proceso, <em>simplificado</em></h2>
-        <div class="section-divider"></div>
-    </div>
-    <div class="proceso-steps">
-        <div class="paso reveal reveal-delay-1">
-            <div class="paso-num">01</div>
-            <h3>Toma de Medidas</h3>
-            <p>Visitamos tu espacio para tomar medidas precisas y entender tus requerimientos funcionales.</p>
-        </div>
-        <div class="paso reveal reveal-delay-2">
-            <div class="paso-num">02</div>
-            <h3>Diseño 3D y Planos</h3>
-            <p>Elaboramos una previsualización detallada para tu aprobación antes de comenzar la producción.</p>
-        </div>
-        <div class="paso reveal reveal-delay-3">
-            <div class="paso-num">03</div>
-            <h3>Fabricación</h3>
-            <p>Cortamos, canteamos y ensamblamos utilizando maquinaria de precisión en nuestra planta.</p>
-        </div>
-        <div class="paso reveal reveal-delay-4">
-            <div class="paso-num">04</div>
-            <h3>Instalación Segura</h3>
-            <p>Realizamos el montaje final en la ubicación asegurando acabados impecables y limpieza total.</p>
-        </div>
+<?php
+$pasos = [
+    ['Medimos', 'Visitamos tu espacio, tomamos medidas y escuchamos qué necesitas.'],
+    ['Diseñamos', 'Preparamos planos y una vista 3D. No cortamos nada hasta que la apruebes.'],
+    ['Fabricamos', 'Cortamos, canteamos y ensamblamos en nuestro taller.'],
+    ['Instalamos', 'Montamos el mueble en tu local o casa y dejamos todo limpio.'],
+];
+?>
+<section class="proceso" id="proceso">
+    <div class="proceso-interior">
+        <h2>Cómo trabajamos</h2>
+        <ol class="pasos">
+            <?php foreach ($pasos as [$nombre, $detalle]): ?>
+            <li>
+                <h3><?= $nombre ?></h3>
+                <p><?= $detalle ?></p>
+            </li>
+            <?php endforeach; ?>
+        </ol>
     </div>
 </section>

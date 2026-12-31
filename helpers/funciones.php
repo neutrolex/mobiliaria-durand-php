@@ -28,9 +28,9 @@ function verificarCsrf(): void
 {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $token = $_POST['csrf_token'] ?? '';
-        if (empty($token) || $token !== ($_SESSION['csrf_token'] ?? '')) {
+        if (empty($token) || !hash_equals($_SESSION['csrf_token'] ?? '', (string) $token)) {
             http_response_code(403);
-            die('Error CSRF: token inválido o ausente.');
+            die('Tu sesión caducó. Vuelve atrás, recarga la página y envía el formulario otra vez.');
         }
     }
 }
@@ -119,12 +119,12 @@ function url(string $nombre, string $parametro = ''): string
 
 /**
  * Retorna la URL de un archivo estático con control de versiones (cache busting)
- * [implementación custom: añade ?v=timestamp para refrescar cache en navegadores]
+ * [implementación custom: añade ?v=huella del archivo para refrescar cache en navegadores]
  */
 function staticUrl(string $ruta): string
 {
     $fullPath = BASE_PATH . '/public/' . ltrim($ruta, '/');
-    $version = file_exists($fullPath) ? filemtime($fullPath) : '1.0';
+    $version = file_exists($fullPath) ? substr(md5_file($fullPath), 0, 8) : '1';
     return STATIC_URL . '/' . ltrim($ruta, '/') . '?v=' . $version;
 }
 
@@ -135,7 +135,7 @@ function staticUrl(string $ruta): string
 /**
  * Envía un correo por SMTP usando PHPMailer (Gmail compatible)
  */
-function enviarCorreo(string $asunto, string $cuerpo, string $destinatario): void
+function enviarCorreo(string $asunto, string $cuerpo, string $destinatario, string $responderA): void
 {
     require_once __DIR__ . '/../PHPMailer/PHPMailer/src/Exception.php';
     require_once __DIR__ . '/../PHPMailer/PHPMailer/src/PHPMailer.php';
@@ -157,13 +157,13 @@ function enviarCorreo(string $asunto, string $cuerpo, string $destinatario): voi
         // Destinatarios
         $mail->setFrom(EMAIL_HOST_USER, 'Mobiliaria Durand');
         $mail->addAddress($destinatario);
-        $mail->addReplyTo(EMAIL_HOST_USER, 'Información');
+        $mail->addReplyTo($responderA); // responder va directo al cliente
 
         // Contenido
-        $mail->isHTML(true);
+        $mail->isHTML(false);
         $mail->Subject = $asunto;
-        $mail->Body    = nl2br($cuerpo); // Convertir saltos de línea a <br>
-        $mail->AltBody = $cuerpo;
+        $mail->Body    = $cuerpo;
+        $mail->Timeout = 10;
 
         $mail->send();
     } catch (PHPMailer\PHPMailer\Exception $e) {
@@ -177,12 +177,23 @@ function enviarCorreo(string $asunto, string $cuerpo, string $destinatario): voi
 // =======================================================
 
 /**
- * Sanitiza una cadena de texto del usuario
- * Equivalente a la validación implícita de Django para campos CharField
+ * Limpia un texto recibido: quita caracteres de control y limita el largo.
+ * No escapa HTML: eso se hace al mostrarlo, con htmlspecialchars().
  */
-function sanitizar(string $valor): string
+function limpiar($valor, int $max, bool $multilinea = false): string
 {
-    return htmlspecialchars(strip_tags(trim($valor)), ENT_QUOTES, 'UTF-8');
+    if (!is_string($valor)) {
+        return '';
+    }
+    $patron = $multilinea ? '/[^\P{C}\n\t]+/u' : '/\p{C}+/u';
+    $texto  = trim(preg_replace($patron, ' ', str_replace("\r\n", "\n", $valor)) ?? '');
+    return preg_match('/^.{0,' . $max . '}/us', $texto, $m) ? $m[0] : '';
+}
+
+/** Enlace de WhatsApp con el mensaje ya escrito */
+function whatsapp(string $mensaje): string
+{
+    return 'https://wa.me/' . EMPRESA_WHATSAPP . '?text=' . rawurlencode($mensaje);
 }
 
 /**

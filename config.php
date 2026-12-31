@@ -1,65 +1,67 @@
 <?php
-// [migrado desde: settings/settings.py]
-// Configuración central de la aplicación Mobiliaria Durand
+// Configuración de la aplicación. Este archivo es público en GitHub:
+// las claves van en config.local.php (ver config.local.example.php).
 
-// ===================== MODO DEBUG =====================
-// Cambiar a false al subir a InfinityFree para ocultar errores al usuario final
-define('DEBUG', true);
+$configLocal = is_file(__DIR__ . '/config.local.php') ? require __DIR__ . '/config.local.php' : [];
+
+/** Lee un ajuste de config.local.php, luego del entorno y si no, el valor por defecto. */
+$ajuste = static function (string $clave, $porDefecto = '') use ($configLocal) {
+    if (array_key_exists($clave, $configLocal)) {
+        return $configLocal[$clave];
+    }
+    $entorno = getenv($clave);
+    return $entorno === false ? $porDefecto : $entorno;
+};
+
+define('DEBUG', filter_var($ajuste('DEBUG', false), FILTER_VALIDATE_BOOLEAN));
+
+// bin/build-static.php define estas dos constantes antes de cargar este archivo
+defined('SITIO_ESTATICO') || define('SITIO_ESTATICO', false);
+defined('BASE_URL') || define('BASE_URL', rtrim((string) $ajuste('BASE_URL'), '/'));
+
+defined('SITIO_URL') || define('SITIO_URL', rtrim((string) $ajuste('SITIO_URL'), '/')); // solo para metadatos
 
 // ===================== BASE DE DATOS =====================
-/**
- * Para InfinityFree (MySQL):
- * DB_DRIVER: 'mysql'
- * DB_HOST: El host indicado en tu panel de InfinityFree (ej: sqlXXX.epizy.com)
- * DB_NAME: El nombre de la base de datos (ej: epiz_XXX_XXX_mobiliaria)
- * DB_USER: El usuario de la base de datos (ej: epiz_XXXXXXXX)
- * DB_PASS: Tu contraseña de InfinityFree
- */
-define('DB_DRIVER', 'mysql'); // Cambiado de 'sqlite' a 'mysql' para InfinityFree
-define('DB_HOST', 'sql100.infinityfree.com'); // InfinityFree te dará uno, usualmente algo como sqlXXX.epizy.com
-define('DB_NAME', 'ELIMINADO');
-define('DB_USER', 'ELIMINADO');
-define('DB_PASS', 'ELIMINADO');
+define('DB_DRIVER', $ajuste('DB_DRIVER', 'mysql')); // 'mysql' o 'sqlite'
+define('DB_HOST', $ajuste('DB_HOST'));
+define('DB_NAME', $ajuste('DB_NAME'));
+define('DB_USER', $ajuste('DB_USER'));
+define('DB_PASS', $ajuste('DB_PASS'));
+define('DB_PATH', __DIR__ . '/database/db.sqlite3');
 
-define('DB_PATH', __DIR__ . '/database/db.sqlite3'); // Se mantiene por si quieres volver a SQLite localmente
+// ===================== CORREO (SMTP) =====================
+define('EMAIL_HOST', $ajuste('EMAIL_HOST', 'smtp.gmail.com'));
+define('EMAIL_PORT', (int) $ajuste('EMAIL_PORT', 587));
+define('EMAIL_HOST_USER', $ajuste('EMAIL_HOST_USER'));
+define('EMAIL_HOST_PASSWORD', $ajuste('EMAIL_HOST_PASSWORD'));
+define('EMAIL_RECIPIENT', $ajuste('EMAIL_RECIPIENT'));
 
-// ===================== SEGURIDAD =====================
-// Clave secreta para generación de tokens CSRF
-define('SECRET_KEY', 'ELIMINADO');
+// ===================== PANEL =====================
+define('ADMIN_USER', $ajuste('ADMIN_USER', 'admin'));
+define('ADMIN_PASS', $ajuste('ADMIN_PASS'));
 
-// ===================== ZONA HORARIA =====================
+// ===================== DATOS DE LA EMPRESA =====================
+define('EMPRESA_TELEFONO', '+51 996 717 836');
+define('EMPRESA_WHATSAPP', '51996717836');
+define('EMPRESA_CORREO', 'mobiliariadurand@hotmail.com');
+define('EMPRESA_FACEBOOK', 'https://www.facebook.com/MOBILIARIADURAND');
+define('EMPRESA_DIRECCION', 'Jr. El Sol Mz. 10U Lt. 3, Tablada, Villa María del Triunfo, Lima');
+
+// ===================== RUTAS =====================
 date_default_timezone_set('America/Lima');
-
-// ===================== RUTAS BASE =====================
 define('BASE_PATH', __DIR__);
-define('BASE_URL', '');    // Vacío para hosting en la raíz del dominio
-
-// ===================== ARCHIVOS ESTÁTICOS =====================
 define('STATIC_URL', BASE_URL . '/public');
-define('UPLOADS_PATH', __DIR__ . '/uploads');
-define('UPLOADS_URL', BASE_URL . '/uploads');
 
-// ===================== CONFIGURACIÓN DE CORREO (SMTP - GMAIL) =====================
-// [IMPORTANTE]: Gmail requiere "Contraseñas de Aplicación" si tienes 2FA activado
-define('EMAIL_HOST', 'smtp.gmail.com');
-define('EMAIL_PORT', 587);
-define('EMAIL_USE_TLS', true);
-define('EMAIL_HOST_USER', '60861853campos@gmail.com');
-define('EMAIL_HOST_PASSWORD', 'ELIMINADO'); // Asegúrate de que esta sea una App Password
-define('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER);
-define('EMAIL_RECIPIENT', '60861853campos@gmail.com'); // Correo receptor de los contactos
+// ===================== ERRORES Y SESIÓN =====================
+error_reporting(E_ALL);
+ini_set('display_errors', DEBUG ? '1' : '0');
+ini_set('log_errors', '1');
 
-// ===================== INICIALIZACIÓN DE SESIÓN =====================
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-// ===================== MANEJO DE ERRORES =====================
-if (DEBUG) {
-    ini_set('display_errors', 1);
-    ini_set('display_startup_errors', 1);
-    error_reporting(E_ALL);
-} else {
-    ini_set('display_errors', 0);
-    error_reporting(0);
+if (!SITIO_ESTATICO && session_status() === PHP_SESSION_NONE) {
+    session_start([
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Lax',
+        'cookie_secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'use_strict_mode' => true,
+    ]);
 }
