@@ -1,0 +1,5 @@
+# Sitio generado por bin/build-static.php
+/dist/
+
+.DS_Store
+Thumbs.db

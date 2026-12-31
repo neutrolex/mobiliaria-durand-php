@@ -1,44 +1,65 @@
-<?php // [migrado desde: web/templates/web/components/_hero.html] 
+<?php
+// Configurador: los límites de medidas de cada mueble están en public/js/configurador.js
+$acabados = [
+    'blanco'   => ['Blanco', '#f1f1ec'],
+    'grafito'  => ['Grafito', '#50565a'],
+    'roble'    => ['Roble', '#c8a273'],
+    'nogal'    => ['Nogal', '#6b4936'],
+    'petroleo' => ['Verde petróleo', '#1f5a5e'],
+];
 ?>
-<!-- ==================== HERO ==================== -->
-<section class="hero">
-    <!-- Equivalente a: {% static 'web/img/media__...' %} -->
-    <div class="hero-bg"
-        style="background-image: url(<?= staticUrl('img/media__1774714574166.jpg') ?>); background-size: cover; background-position: center;">
+<section class="configurador" id="configurador" aria-labelledby="titulo-principal">
+    <div class="configurador-intro">
+        <h1 id="titulo-principal">Muebles de melamina a la medida de tu espacio</h1>
+        <p>Ajusta las medidas, elige el acabado y pide tu cotización. Fabricamos en Lima para oficinas, negocios y hogares.</p>
     </div>
-    <div class="hero-content">
-        <span class="hero-location-badge">📍 Lima, Perú — Tu ambiente, hecho realidad</span>
-        <h1>Diseño y <em>fabricación</em><br>de muebles en melamina.</h1>
-        <p class="hero-desc">En Mobiliaria Durand SAC te acompañamos en cada proyecto desarrollando equipamiento de
-            oficina, hogar y comercial a la medida. Calidad, diseño y durabilidad garantizadas.</p>
-        <!-- Equivalente a: {% url 'contacto' %} -->
-        <a href="<?= url('contacto') ?>" class="btn-primary">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style="margin-right:8px;">
-                <path
-                    d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
-            </svg>
-            Contáctanos
-        </a>
-    </div>
-    <div class="hero-scroll">DESCUBRIR MÁS</div>
 
-    <!-- Stats Bar -->
-    <div class="hero-stats">
-        <div class="stat-item">
-            <div class="stat-num">10+</div>
-            <div class="stat-label">Años de experiencia</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-num">150+</div>
-            <div class="stat-label">Proyectos ejecutados</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-num">300+</div>
-            <div class="stat-label">Muebles entregados</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-num">100%</div>
-            <div class="stat-label">Puntualidad de entrega</div>
-        </div>
+    <div class="escena" id="escena">
+        <img class="escena-respaldo" src="<?= staticUrl('img/oficina-escritorios-1024.webp') ?>" width="1024" height="768"
+            alt="Oficina con escritorios corridos y muebles altos de melamina blanca" fetchpriority="high">
+        <div class="escena-lienzo" id="escena-lienzo"></div>
+        <p class="escena-ayuda" id="escena-ayuda" hidden>Arrastra para girar el mueble</p>
     </div>
+
+    <form class="controles" id="controles">
+        <fieldset class="tipos">
+            <legend>Mueble</legend>
+            <div class="tipos-opciones">
+                <label><input type="radio" name="tipo" value="librero" checked><span>Librero</span></label>
+                <label><input type="radio" name="tipo" value="escritorio"><span>Escritorio</span></label>
+                <label><input type="radio" name="tipo" value="closet"><span>Clóset</span></label>
+            </div>
+        </fieldset>
+
+        <?php foreach ([
+            ['ancho', 'Ancho', 40, 240, 120, 5, 'cm'],
+            ['alto', 'Alto', 60, 240, 180, 5, 'cm'],
+            ['fondo', 'Fondo', 20, 60, 30, 5, 'cm'],
+            ['divisiones', 'Repisas', 1, 7, 4, 1, ''],
+        ] as [$id, $etiqueta, $min, $max, $valor, $paso, $unidad]): ?>
+        <div class="medida">
+            <label for="<?= $id ?>" id="<?= $id ?>-etiqueta"><?= $etiqueta ?></label>
+            <input type="range" id="<?= $id ?>" name="<?= $id ?>" min="<?= $min ?>" max="<?= $max ?>" step="<?= $paso ?>" value="<?= $valor ?>">
+            <output for="<?= $id ?>" id="<?= $id ?>-valor"><?= trim("$valor $unidad") ?></output>
+        </div>
+        <?php endforeach; ?>
+
+        <fieldset class="acabados">
+            <legend>Acabado: <span id="acabado-nombre">Roble</span></legend>
+            <div class="acabados-opciones">
+                <?php foreach ($acabados as $clave => [$nombre, $color]): ?>
+                <label title="<?= $nombre ?>">
+                    <input type="radio" name="acabado" value="<?= $clave ?>" data-nombre="<?= $nombre ?>" data-color="<?= $color ?>"<?= $clave === 'roble' ? ' checked' : '' ?>>
+                    <span style="background:<?= $color ?>"></span>
+                    <span class="solo-lector"><?= $nombre ?></span>
+                </label>
+                <?php endforeach; ?>
+            </div>
+        </fieldset>
+
+        <a class="boton" id="cotizar" target="_blank" rel="noopener noreferrer"
+            data-numero="<?= EMPRESA_WHATSAPP ?>"
+            href="<?= htmlspecialchars(whatsapp('Hola, quiero cotizar un mueble de melamina a medida.')) ?>">Cotizar este mueble por WhatsApp</a>
+        <p class="nota">Vista referencial. Confirmamos medidas y tono contigo antes de fabricar.</p>
+    </form>
 </section>
