@@ -16,7 +16,7 @@ $enlaces = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($titulo ?? 'Mobiliaria Durand') ?></title>
     <meta name="description" content="<?= htmlspecialchars($descripcion) ?>">
-    <meta name="theme-color" content="#edf0ee">
+    <meta name="theme-color" content="#f6efe8">
     <?php if (!empty($sin_indexar)): ?>
     <meta name="robots" content="noindex">
     <?php endif; ?>
@@ -48,7 +48,7 @@ $enlaces = [
     <a class="saltar" href="#contenido">Saltar al contenido</a>
 
     <header class="cabecera">
-        <a href="<?= url('home') ?>" class="marca">Mobiliaria Durand</a>
+        <a href="<?= url('home') ?>" class="placa"><img src="<?= staticUrl('img/logo-durand.svg') ?>" width="1280" height="65" alt="Mobiliaria Durand S.A.C"></a>
         <button class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu">Menú</button>
         <nav class="menu" id="menu" aria-label="Principal">
             <?php foreach ($enlaces as $ancla => $texto): ?>
@@ -64,8 +64,8 @@ $enlaces = [
 
     <footer class="pie">
         <div>
-            <p class="marca">Mobiliaria Durand</p>
-            <p>Muebles de melamina y metal a medida.</p>
+            <p class="placa"><img src="<?= staticUrl('img/logo-durand.svg') ?>" width="1280" height="65" alt="Mobiliaria Durand S.A.C"></p>
+            <p><?= EMPRESA_LEMA ?></p>
         </div>
         <address>
             <a href="tel:+<?= EMPRESA_WHATSAPP ?>"><?= EMPRESA_TELEFONO ?></a>
@@ -73,7 +73,7 @@ $enlaces = [
             <span><?= EMPRESA_DIRECCION ?></span>
         </address>
         <p><a href="<?= EMPRESA_FACEBOOK ?>" target="_blank" rel="noopener noreferrer">Facebook</a></p>
-        <p class="pie-legal">© <?= date('Y') ?> Mobiliaria Durand SAC</p>
+        <p class="pie-legal">© <?= date('Y') ?> Mobiliaria Durand S.A.C. Empresa peruana dedicada a la fabricación de muebles.</p>
     </footer>
 
     <script type="module" src="<?= staticUrl('js/menu.js') ?>"></script>

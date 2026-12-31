@@ -10,6 +10,7 @@ $acabados = [
 ?>
 <section class="configurador" id="configurador" aria-labelledby="titulo-principal">
     <div class="configurador-intro">
+        <p class="lema"><?= EMPRESA_LEMA ?></p>
         <h1 id="titulo-principal">Muebles de melamina a la medida de tu espacio</h1>
         <p>Ajusta las medidas, elige el acabado y pide tu cotización. Fabricamos en Lima para oficinas, negocios y hogares.</p>
     </div>

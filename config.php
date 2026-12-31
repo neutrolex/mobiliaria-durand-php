@@ -1,6 +1,7 @@
 <?php
 // Datos de la empresa. Este archivo es público: no pongas contraseñas aquí.
 
+define('EMPRESA_LEMA', 'Tu ambiente, hecho realidad');
 define('EMPRESA_TELEFONO', '+51 996 717 836');
 define('EMPRESA_WHATSAPP', '51996717836');
 define('EMPRESA_CORREO', 'mobiliariadurand@hotmail.com');

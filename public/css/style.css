@@ -1,13 +1,14 @@
-/* Colores tomados de los materiales: tablero blanco, grafito, corcho y vidrio */
+/* Colores institucionales: durazno, crema y marrón, los del logo y el sitio original */
 :root {
     --tablero: #fff;
-    --fondo: #edf0ee;
-    --grafito: #23282b;
-    --acero: #566064;
-    --linea: #c5ccc9;
-    --corcho: #b4521e;
-    --corcho-oscuro: #8f3f15;
-    --vidrio: #123f43;
+    --fondo: #f6efe8;
+    --grafito: #3b2e24;
+    --acero: #6b5d51;
+    --linea: #dccfc2;
+    --marca: #cf7c5a;          /* logo, franjas e íconos */
+    --marca-clara: #e3a184;    /* sobre marrón */
+    --corcho: #a95636;         /* botones y texto: durazno oscurecido para que se lea bien */
+    --corcho-oscuro: #8a4329;
     --ancho: 1320px;
     --borde: clamp(1.1rem, 4vw, 3rem);
     --aire: clamp(4rem, 9vw, 7.5rem);
@@ -25,9 +26,10 @@ body {
 }
 
 h1, h2, h3 { font-stretch: 112%; font-weight: 640; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(2.1rem, 3.9vw, 3.4rem); }
+h1 { font-size: clamp(2.1rem, 3.5vw, 3.1rem); }
 h2 { font-size: clamp(1.75rem, 3.2vw, 2.7rem); }
 h3 { font-size: 1.25rem; letter-spacing: -.01em; line-height: 1.25; }
+h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
 p { max-width: 62ch; text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .2em; }
 img { display: block; max-width: 100%; height: auto; }
@@ -69,9 +71,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
     justify-content: space-between;
     padding: .8rem max(var(--borde), (100% - var(--ancho)) / 2 + var(--borde));
     background: var(--fondo);
-    border-bottom: 1px solid var(--linea);
+    border-bottom: 4px solid var(--marca);
 }
-.marca { font-size: 1.2rem; font-weight: 700; font-stretch: 112%; letter-spacing: -.02em; text-decoration: none; }
+/* Placa blanca con el rótulo: así se presenta siempre la marca */
+.placa { display: inline-block; padding: .7rem 1rem; background: #fff; border-radius: 4px; }
+.placa img { width: 19rem; }
+.lema { font-size: 1.1rem; font-weight: 600; line-height: 1.3; color: var(--corcho); }
 .menu { display: flex; align-items: center; gap: 1.8rem; }
 .menu a { text-decoration: none; font-weight: 500; font-size: 1rem; }
 .menu a:hover { text-decoration: underline; }
@@ -152,7 +157,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .trabajo figcaption strong::after { content: "."; }
 
 .visor { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; }
-.visor::backdrop { background: rgb(18 24 26 / .88); }
+.visor::backdrop { background: rgb(38 28 21 / .9); }
 .visor img { max-height: 82vh; width: auto; }
 .visor form { margin-top: 1rem; text-align: center; color: #fff; }
 
@@ -167,20 +172,27 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .servicio h3 { font-size: 1.5rem; }
 .servicio ul { color: var(--acero); }
 
-.proceso { background: var(--vidrio); color: #fff; }
+.proceso { background: var(--grafito); color: #fff; }
 .proceso-interior { max-width: var(--ancho); margin: auto; padding: var(--aire) var(--borde); }
 .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2.6rem; counter-reset: paso; }
 .pasos li { counter-increment: paso; }
-.pasos li::before { content: counter(paso); display: block; margin-bottom: .6rem; font-size: 3.2rem; font-weight: 300; line-height: 1; font-stretch: 112%; color: #f0a37c; }
-.pasos p { margin-top: .4rem; color: #d3e0e0; }
+.pasos li::before { content: counter(paso); display: block; margin-bottom: .6rem; font-size: 3.2rem; font-weight: 300; line-height: 1; font-stretch: 112%; color: var(--marca-clara); }
+.pasos p { margin-top: .4rem; color: #d9cbbe; }
 
-.nosotros { display: grid; grid-template-columns: 6fr 5fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
+.institucional { background: var(--tablero); }
+.nosotros { display: grid; grid-template-columns: 6fr 5fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
 .nosotros-texto { display: grid; gap: 1.1rem; align-content: start; }
-.compromisos div { padding: 1rem 0; border-top: 1px solid var(--linea); }
-.compromisos dt { font-weight: 600; }
-.compromisos dd { color: var(--acero); }
+.cifras { display: flex; flex-wrap: wrap; gap: 1rem clamp(2rem, 6vw, 5rem); margin: clamp(2.2rem, 5vw, 3.6rem) 0; padding: 1.6rem 0; border-block: 1px solid var(--linea); }
+.cifras li { display: flex; align-items: center; gap: .8rem; max-width: 15rem; line-height: 1.3; }
+.cifras strong { font-size: 2.5rem; font-weight: 640; line-height: 1; font-stretch: 112%; letter-spacing: -.02em; color: var(--corcho); }
+.proposito { display: grid; grid-template-columns: 1fr 1fr; background: var(--fondo); border-left: 6px solid var(--marca); }
+.proposito > div { display: grid; gap: .6rem; align-content: start; padding: clamp(1.4rem, 3vw, 2.4rem); }
+.valores-titulo { margin: clamp(2.4rem, 5vw, 3.8rem) 0 1.6rem; }
+.valores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.valores svg { width: 2rem; height: 2rem; margin-bottom: .7rem; fill: var(--marca); }
+.valores p { margin-top: .3rem; color: var(--acero); }
 
-.cierre { display: grid; gap: 1.1rem; padding: var(--aire) max(var(--borde), (100% - var(--ancho)) / 2 + var(--borde)); background: var(--tablero); }
+.cierre { display: grid; gap: 1.1rem; padding: var(--aire) max(var(--borde), (100% - var(--ancho)) / 2 + var(--borde)); background: var(--fondo); }
 .cierre-acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .6rem; }
 
 /* ---------- Contacto y avisos ---------- */
@@ -194,7 +206,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .campo { display: grid; gap: .35rem; width: 100%; }
 .campo label { font-weight: 600; }
 .campo small { font-size: .9rem; color: var(--acero); }
-.campo input, .campo select, .campo textarea { width: 100%; padding: .7rem .8rem; border: 1px solid #7b8689; border-radius: 3px; background: #fff; }
+.campo input, .campo select, .campo textarea { width: 100%; padding: .7rem .8rem; border: 1px solid #8c7d70; border-radius: 3px; background: #fff; }
 .campo textarea { resize: vertical; }
 .error { padding: .8rem 1rem; border-left: 4px solid #a51d1d; background: #fbeaea; color: #7c1414; }
 .aviso { display: grid; gap: 1.1rem; justify-items: start; align-content: center; min-height: 60vh; max-width: var(--ancho); margin: auto; padding: 4rem var(--borde); }
@@ -206,26 +218,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
     gap: 1.5rem 2rem;
     padding: 3rem max(var(--borde), (100% - var(--ancho)) / 2 + var(--borde)) 2rem;
     background: var(--grafito);
-    color: #dfe4e2;
+    color: #eadfd5;
+    border-top: 6px solid var(--marca);
 }
-.pie .marca { color: #fff; }
+.pie .placa { margin-bottom: 1rem; }
+.pie .placa img { width: 16rem; }
 .pie address { display: grid; gap: .3rem; font-style: normal; justify-items: start; }
-.pie-legal { grid-column: 1 / -1; font-size: .9rem; color: #a9b3b1; }
+.pie-legal { grid-column: 1 / -1; font-size: .9rem; color: #c9b9ab; }
 
 @media (min-width: 961px) {
     .escena { min-height: min(720px, 100vh - 8rem); }
 }
 
 @media (max-width: 960px) {
-    .configurador { grid-template: "intro" auto "escena" auto "controles" auto / minmax(0, 1fr); }
-    .escena { height: min(58vh, 460px); min-height: 320px; }
-    .pasos { grid-template-columns: repeat(2, 1fr); }
-    .nosotros, .contacto { grid-template-columns: minmax(0, 1fr); }
-    .servicio { grid-template-columns: 1fr 1fr; }
-    .servicio h3 { grid-column: 1 / -1; }
-}
-
-@media (max-width: 760px) {
     .menu-boton { display: block; }
     .menu { display: none; }
     .menu.abierto {
@@ -239,14 +244,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
     }
     .menu.abierto a { padding: .9rem 0; font-size: 1.15rem; }
     .menu.abierto .menu-contacto { margin-top: .6rem; text-align: center; }
+    .configurador { grid-template: "intro" auto "escena" auto "controles" auto / minmax(0, 1fr); }
+    .escena { height: min(58vh, 460px); min-height: 320px; }
+    .pasos, .valores { grid-template-columns: repeat(2, 1fr); }
+    .nosotros, .contacto { grid-template-columns: minmax(0, 1fr); }
+    .servicio { grid-template-columns: 1fr 1fr; }
+    .servicio h3 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
     .trabajos-lista { grid-template-columns: minmax(0, 1fr); }
     .trabajos-lista .trabajo { grid-column: 1; grid-row: auto; }
-    .pie, .servicio { grid-template-columns: minmax(0, 1fr); }
+    .pie, .servicio, .proposito { grid-template-columns: minmax(0, 1fr); }
+    .placa { padding: .6rem .7rem; }
+    .placa img { width: min(14.5rem, 56vw); }
     .controles .boton { width: 100%; }
 }
 
 @media (max-width: 460px) {
-    .pasos { grid-template-columns: minmax(0, 1fr); }
+    .pasos, .valores { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

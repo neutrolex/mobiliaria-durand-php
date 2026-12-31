@@ -122,7 +122,7 @@ export function crearEscena(contenedor, inicial) {
     const camera = new PerspectiveCamera(30, 1, 0.1, 60);
     camera.position.set(-2.4, 1.5, 4.4);
 
-    scene.add(new HemisphereLight(0xffffff, 0xc9cfcc, 2));
+    scene.add(new HemisphereLight(0xffffff, 0xd6cbc0, 2));
     const luz = new DirectionalLight(0xffffff, 2);
     luz.position.set(2.5, 5, 4);
     luz.castShadow = true;
@@ -148,8 +148,8 @@ export function crearEscena(contenedor, inicial) {
     vetaVertical.rotation = Math.PI / 2;
     const conVetaVertical = new MeshStandardMaterial({ roughness: 0.6, map: vetaVertical });
     const metal = new MeshStandardMaterial({ color: 0x9aa3a6, roughness: 0.35, metalness: 0.4 });
-    const linea = new LineBasicMaterial({ color: 0x23282b, transparent: true, opacity: 0.28 });
-    const cota = new LineBasicMaterial({ color: 0xb4521e });
+    const linea = new LineBasicMaterial({ color: 0x3b2e24, transparent: true, opacity: 0.28 });
+    const cota = new LineBasicMaterial({ color: 0xa95636 });
 
     const mueble = new Group();
     const cotas = new LineSegments(new BufferGeometry(), cota);
