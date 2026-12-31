@@ -98,6 +98,11 @@ class Contacto
      */
     public static function filter(string $campo, mixed $valor): array
     {
+        // El nombre de columna no se puede parametrizar: solo se aceptan los conocidos
+        if (!in_array($campo, ['id', 'nombre', 'email', 'telefono', 'servicio', 'fecha'], true)) {
+            throw new \InvalidArgumentException("Campo no permitido: {$campo}");
+        }
+
         $db = self::getDb();
         $stmt = $db->prepare("SELECT * FROM web_contacto WHERE {$campo} = ? ORDER BY fecha DESC");
         $stmt->execute([$valor]);

@@ -1,0 +1,46 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar la sintaxis de PHP
+        run: find . -name '*.php' -not -path './PHPMailer/*' -print0 | xargs -0 -n1 php -l
+      - name: Generar el sitio estático
+        run: php bin/build-static.php "/${GITHUB_REPOSITORY#*/}" "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+      - name: Comprobar que no se publica código PHP
+        run: |
+          test -s dist/index.html && test -s dist/contacto/index.html
+          ! find dist -name '*.php' | grep .
+          ! grep -rlF '<?php' dist --include='*.html'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publicar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
